@@ -1,0 +1,362 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Balanced Turkish Lira (₺ / U+20BA) glyph override so it never renders oversized/chunky inside JetBrains Mono */
+@font-face {
+  font-family: "DozNotLira";
+  src: local("Segoe UI"), local("SF Pro Text"), local("Roboto"),
+    local("Helvetica Neue"), local("Arial");
+  unicode-range: U+20BA;
+  size-adjust: 86%;
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+:root {
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --surface-tinted: #efece4;
+  --ink: #14211d;
+  --muted: #4e5d57;
+  --accent: #1b5e4b;
+  --accent-hover: #144839;
+  --accent-soft: rgba(27, 94, 75, 0.09);
+  --warn: #b45309;
+  --warn-soft: rgba(180, 83, 9, 0.08);
+  --dark-canvas: #101d19;
+  --dark-surface: #162722;
+  --hairline: rgba(20, 33, 29, 0.12);
+  --hairline-strong: rgba(20, 33, 29, 0.22);
+  --hairline-dark: rgba(247, 245, 240, 0.14);
+  --radius-card: 16px;
+  --radius-input: 10px;
+  --radius-pill: 999px;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  overflow-x: clip;
+  max-width: 100%;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-feature-settings: "kern" 1, "liga" 1;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Visible accessible focus rings everywhere */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Slashed tabular numerals for TL amounts, dosages, percentages */
+.tabular-num {
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+/* Structural hairline helpers */
+.hairline-border {
+  border: 1px solid var(--hairline);
+}
+
+.hairline-t {
+  border-top: 1px solid var(--hairline);
+}
+
+.hairline-b {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.hairline-dark {
+  border: 1px solid var(--hairline-dark);
+}
+
+/* Eyebrow dash accent used deliberately */
+.eyebrow-dash::before {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background-color: var(--accent);
+  vertical-align: middle;
+  margin-right: 10px;
+}
+
+/* Range input styling tailored to clinical emerald palette */
+input[type="range"].doznot-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-tinted);
+  border: 1px solid var(--hairline);
+  cursor: pointer;
+}
+
+input[type="range"].doznot-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 3px solid var(--surface);
+  box-shadow: 0 2px 8px rgba(20, 33, 29, 0.24);
+  transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].doznot-range::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+}
+
+input[type="range"].doznot-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 3px solid var(--surface);
+  box-shadow: 0 2px 8px rgba(20, 33, 29, 0.24);
+}
+
+/* Smooth accordion disclosure */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle modal entrance */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-enter {
+  animation: modalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ===== 3D Titanium iPhone Stage ===== */
+.iphone-stage {
+  perspective: 1450px;
+  position: relative;
+  isolation: isolate;
+}
+
+.iphone-stage::before {
+  content: "";
+  position: absolute;
+  inset: 6% -4% 4% -4%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(27, 94, 75, 0.16) 0%,
+    rgba(27, 94, 75, 0.06) 44%,
+    transparent 72%
+  );
+  filter: blur(22px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.iphone-3d-body {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: none;
+}
+
+@media (min-width: 1024px) {
+  .iphone-3d-body {
+    transform: rotateY(var(--ry, -4.5deg)) rotateX(var(--rx, 1.8deg));
+  }
+  .iphone-3d-body[data-interactive="true"] {
+    transition: transform 0.22s ease-out;
+  }
+}
+
+/* Extruded physical thickness edge visible on the tilted side */
+.iphone-depth-edge {
+  position: absolute;
+  inset: 1px;
+  border-radius: 50px;
+  background: linear-gradient(
+    180deg,
+    #485450 0%,
+    #1f2825 18%,
+    #131a18 52%,
+    #25302c 84%,
+    #3d4945 100%
+  );
+  transform: translate3d(6px, 5px, -12px);
+  box-shadow:
+    inset 0 0 0 1px rgba(247, 245, 240, 0.1),
+    0 24px 44px -18px rgba(16, 29, 25, 0.48);
+  pointer-events: none;
+}
+
+@media (max-width: 1023px) {
+  .iphone-depth-edge {
+    display: none;
+  }
+}
+
+/* Outer sculpted titanium bezel */
+.iphone-chassis-rim {
+  position: relative;
+  border-radius: 50px;
+  padding: 3.5px;
+  background: linear-gradient(
+    145deg,
+    #5f6b67 0%,
+    #26312d 18%,
+    #131a18 46%,
+    #2d3834 72%,
+    #57635e 100%
+  );
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.34),
+    inset 0 -1.5px 2px rgba(0, 0, 0, 0.65),
+    inset 2px 0 3px rgba(255, 255, 255, 0.14),
+    inset -2px 0 3px rgba(0, 0, 0, 0.45),
+    0 34px 68px -22px rgba(16, 29, 25, 0.42),
+    0 18px 34px -14px rgba(16, 29, 25, 0.24),
+    0 4px 10px -2px rgba(16, 29, 25, 0.14);
+}
+
+/* Physical side hardware buttons */
+.iphone-btn-left,
+.iphone-btn-right {
+  position: absolute;
+  width: 3.5px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    #4c5854 0%,
+    #1d2623 50%,
+    #3d4944 100%
+  );
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.28);
+}
+
+.iphone-btn-left {
+  left: -3px;
+  border-radius: 2.5px 0 0 2.5px;
+}
+
+.iphone-btn-right {
+  right: -3px;
+  border-radius: 0 2.5px 2.5px 0;
+}
+
+/* Precision glass sheen overlay (never blocks clicks or hurts contrast) */
+.iphone-glass-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: 36px;
+  pointer-events: none;
+  z-index: 20;
+  background:
+    radial-gradient(
+      420px circle at var(--glare-x, 22%) var(--glare-y, 12%),
+      rgba(255, 255, 255, 0.13) 0%,
+      rgba(255, 255, 255, 0.04) 36%,
+      transparent 68%
+    ),
+    linear-gradient(
+      128deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(255, 255, 255, 0.02) 22%,
+      transparent 44%,
+      transparent 82%,
+      rgba(255, 255, 255, 0.04) 100%
+    );
+}
+
+/* Grounded studio shadow under the floating 3D phone */
+.iphone-floor-shadow {
+  position: absolute;
+  left: 10%;
+  right: 8%;
+  bottom: -18px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(16, 29, 25, 0.28) 0%,
+    rgba(16, 29, 25, 0.1) 52%,
+    transparent 76%
+  );
+  filter: blur(10px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iphone-3d-body {
+    transform: none !important;
+    transition: none !important;
+  }
+  .iphone-depth-edge {
+    display: none;
+  }
+}
+
+/* Mobile compact dropdown sheet */
+@keyframes drawerSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.mobile-drawer-enter {
+  animation: drawerSlideIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.mobile-backdrop-enter {
+  animation: backdropFadeIn 0.18s ease-out forwards;
+}

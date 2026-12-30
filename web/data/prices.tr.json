@@ -1,0 +1,104 @@
+{
+  "currency": "TRY",
+  "sgkCoverageDefaultTry": 0,
+  "updatedAt": "2026-12-29T14:28:17.537Z",
+  "sourceNote": "Türkiye güncel referans eczane fiyatlarıdır; eczane ve kur güncellemelerine göre değişiklik gösterebilir. Hesaplayıcıda kendi ödediğiniz tutarı anlık olarak düzenleyebilirsiniz.",
+  "items": [
+    {
+      "id": "ozempic-pen",
+      "brand": "Ozempic",
+      "shortLabel": "Ozempic (0,25–1 mg)",
+      "label": "Ozempic 0,25 / 0,5 / 1 mg (1 kalem, 4 doz)",
+      "formType": "pen",
+      "formLabel": "1 kalem · 4 doz",
+      "dosesPerBox": 4,
+      "priceTry": 10643.48,
+      "sgkCoverageTry": 0,
+      "notes": "1 kullanıma hazır kalem, haftalık 4 doz. Türkiye'de SGK kapsamı dışındadır."
+    },
+    {
+      "id": "wegovy-low",
+      "brand": "Wegovy",
+      "shortLabel": "Wegovy (0,25–1 mg)",
+      "label": "Wegovy 0,25 / 0,5 / 1 mg (1 kalem, 4 doz)",
+      "formType": "pen",
+      "formLabel": "1 kalem · 4 doz",
+      "dosesPerBox": 4,
+      "priceTry": 10643.48,
+      "sgkCoverageTry": 0,
+      "notes": "Başlangıç ve ara doz kalemi, haftalık 4 doz. Türkiye'de SGK kapsamı dışındadır."
+    },
+    {
+      "id": "wegovy-1-7",
+      "brand": "Wegovy",
+      "shortLabel": "Wegovy 1,7 mg",
+      "label": "Wegovy 1,7 mg (1 kalem, 4 doz)",
+      "formType": "pen",
+      "formLabel": "1 kalem · 4 doz",
+      "dosesPerBox": 4,
+      "priceTry": 14950,
+      "sgkCoverageTry": 0,
+      "notes": "1,7 mg ara doz kalemi, haftalık 4 doz. Türkiye'de SGK kapsamı dışındadır."
+    },
+    {
+      "id": "wegovy-2-4",
+      "brand": "Wegovy",
+      "shortLabel": "Wegovy 2,4 mg",
+      "label": "Wegovy 2,4 mg idame (1 kalem, 4 doz)",
+      "formType": "pen",
+      "formLabel": "1 kalem · 4 doz",
+      "dosesPerBox": 4,
+      "priceTry": 15990,
+      "sgkCoverageTry": 0,
+      "notes": "2,4 mg idame kalemi, haftalık 4 doz. Türkiye'de SGK kapsamı dışındadır."
+    },
+    {
+      "id": "mounjaro-2-5",
+      "brand": "Mounjaro",
+      "shortLabel": "Mounjaro 2,5 mg",
+      "label": "Mounjaro 2,5 mg (4 flakon)",
+      "formType": "vial_4pack",
+      "formLabel": "4 flakon · enjektör hariç",
+      "dosesPerBox": 4,
+      "priceTry": 12294.55,
+      "sgkCoverageTry": 0,
+      "notes": "Türkiye kutusu KwikPen değil, 4 tek kullanımlık flakon içerir; enjektör kutudan çıkmaz."
+    },
+    {
+      "id": "mounjaro-5",
+      "brand": "Mounjaro",
+      "shortLabel": "Mounjaro 5 mg",
+      "label": "Mounjaro 5 mg (4 flakon)",
+      "formType": "vial_4pack",
+      "formLabel": "4 flakon · enjektör hariç",
+      "dosesPerBox": 4,
+      "priceTry": 16031.91,
+      "sgkCoverageTry": 0,
+      "notes": "Türkiye kutusu KwikPen değil, 4 tek kullanımlık flakon içerir; enjektör kutudan çıkmaz."
+    },
+    {
+      "id": "mounjaro-7-5-10",
+      "brand": "Mounjaro",
+      "shortLabel": "Mounjaro 7,5 / 10 mg",
+      "label": "Mounjaro 7,5 / 10 mg (4 flakon)",
+      "formType": "vial_4pack",
+      "formLabel": "4 flakon · enjektör hariç",
+      "dosesPerBox": 4,
+      "priceTry": 21637.94,
+      "sgkCoverageTry": 0,
+      "notes": "Türkiye kutusu KwikPen değil, 4 tek kullanımlık flakon içerir; enjektör kutudan çıkmaz."
+    },
+    {
+      "id": "mounjaro-12-5-15",
+      "brand": "Mounjaro",
+      "shortLabel": "Mounjaro 12,5 / 15 mg",
+      "label": "Mounjaro 12,5 / 15 mg (4 flakon)",
+      "formType": "vial_4pack",
+      "formLabel": "4 flakon · enjektör hariç",
+      "dosesPerBox": 4,
+      "priceTry": 27244,
+      "sgkCoverageTry": 0,
+      "notes": "Türkiye kutusu KwikPen değil, 4 tek kullanımlık flakon içerir; enjektör kutudan çıkmaz."
+    }
+  ]
+}

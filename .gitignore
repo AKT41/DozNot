@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js build output
+web/.next/
+web/out/
+build/
+
+# Environment variables (keep .env.example tracked)
+.env
+.env.local
+.env.*.local
+web/.env
+web/.env.local
+web/.env.*.local
+
+# Local fallback storage (never commit user waitlist signups)
+web/data/local-store.json
+web/data/local-store.json.tmp*
+
+# Misc
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+.vercel
+web/next-env.d.ts
+web/tsconfig.tsbuildinfo
